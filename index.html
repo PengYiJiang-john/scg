@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Network, BarChart3, BookOpen, GitMerge, FileOutput, Bot, Layers, FileText } from 'lucide-react';
 
-// 自定义原生数学公式渲染组件（无外部依赖，100%稳定渲染）
+// Custom native math formula rendering component (no external dependencies, 100% stable rendering)
 const MathNode = ({ children }) => (
   <span className="font-serif italic text-indigo-900 bg-slate-100 px-1.5 py-0.5 rounded text-[15px] mx-0.5 whitespace-nowrap">
     {children}
@@ -15,94 +15,94 @@ const MathBlock = ({ children }) => (
 );
 
 const App = () => {
-  // 默认激活第一个选项卡：SCG核心理论架构
+  // Default active tab: SCG Core Theory Architecture
   const [activeTab, setActiveTab] = useState('theory_scg');
 
-  // 模拟的复杂工作流数据 (包含并行与汇聚的 DAG)
+  // Simulated complex workflow data (DAG with parallel and converging nodes)
   const agents = [
-    { id: 'A1', name: 'Planner', role: '任务规划', cas: 0.25, color: 'bg-blue-600', sym: 'h_A1' },
-    { id: 'A2', name: 'Researcher', role: '文献检索', cas: 0.15, color: 'bg-teal-500', sym: 'h_A2' },
-    { id: 'A3', name: 'Analyst', role: '数据分析', cas: 0.35, color: 'bg-indigo-500', sym: 'h_A3' },
-    { id: 'A4', name: 'Writer', role: '报告撰写', cas: 0.20, color: 'bg-purple-600', sym: 'h_A4' },
-    { id: 'A5', name: 'Reviewer', role: '逻辑审查', cas: 0.05, color: 'bg-orange-500', sym: 'h_A5' },
+    { id: 'A1', name: 'Planner', role: 'Task Planning', cas: 0.25, color: 'bg-blue-600', sym: 'h_A1' },
+    { id: 'A2', name: 'Researcher', role: 'Literature Retrieval', cas: 0.15, color: 'bg-teal-500', sym: 'h_A2' },
+    { id: 'A3', name: 'Analyst', role: 'Data Analysis', cas: 0.35, color: 'bg-indigo-500', sym: 'h_A3' },
+    { id: 'A4', name: 'Writer', role: 'Report Writing', cas: 0.20, color: 'bg-purple-600', sym: 'h_A4' },
+    { id: 'A5', name: 'Reviewer', role: 'Logic Review', cas: 0.05, color: 'bg-orange-500', sym: 'h_A5' },
   ];
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 font-sans">
-      {/* 顶部导航栏 */}
+      {/* Top Navigation Bar */}
       <header className="bg-slate-900 text-white p-4 shadow-lg border-b border-slate-700">
         <div className="max-w-6xl mx-auto flex justify-between items-center">
           <h1 className="text-xl font-bold flex items-center gap-3">
             <Network className="w-7 h-7 text-indigo-400" />
-            多智能体 LLM 协作博弈分析框架 (SCG)
+            Multi-Agent LLM Cooperative Game Analysis Framework (SCG)
           </h1>
           <div className="text-sm px-3 py-1 bg-slate-800 rounded-full text-indigo-300 border border-slate-600">
-            阶段视角：已完成任务的事后分析 (Post-hoc Evaluation)
+            Phase Perspective: Post-hoc Evaluation of Completed Tasks
           </div>
         </div>
       </header>
 
       <main className="max-w-6xl mx-auto p-6 mt-4 grid grid-cols-12 gap-8">
         
-        {/* 左侧菜单 - 按照新顺序排列 */}
+        {/* Left Sidebar Menu */}
         <div className="col-span-12 md:col-span-3 space-y-3">
           
           <button 
             onClick={() => setActiveTab('theory_scg')}
             className={`w-full flex items-center gap-3 p-3.5 rounded-xl font-medium transition-all duration-200 ${activeTab === 'theory_scg' ? 'bg-indigo-100 text-indigo-800 shadow-sm border border-indigo-200' : 'bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 shadow-sm'}`}
           >
-            <BookOpen className="w-5 h-5" /> 1. SCG 核心理论架构
+            <BookOpen className="w-5 h-5" /> 1. SCG Core Theory
           </button>
 
           <div className="pt-4 pb-1">
-            <div className="text-xs font-bold text-slate-400 uppercase tracking-wider px-3">实践与分析 (Visual & Analysis)</div>
+            <div className="text-xs font-bold text-slate-400 uppercase tracking-wider px-3">Visual & Analysis</div>
           </div>
 
           <button 
             onClick={() => setActiveTab('workflow_dag')}
             className={`w-full flex items-center gap-3 p-3.5 rounded-xl font-medium transition-all duration-200 ${activeTab === 'workflow_dag' ? 'bg-indigo-100 text-indigo-800 shadow-sm border border-indigo-200' : 'bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 shadow-sm'}`}
           >
-            <GitMerge className="w-5 h-5" /> 2. 工作流拓扑 (DAG)
+            <GitMerge className="w-5 h-5" /> 2. Workflow Topology
           </button>
 
           <button 
             onClick={() => setActiveTab('cas_analysis')}
             className={`w-full flex items-center gap-3 p-3.5 rounded-xl font-medium transition-all duration-200 ${activeTab === 'cas_analysis' ? 'bg-indigo-100 text-indigo-800 shadow-sm border border-indigo-200' : 'bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 shadow-sm'}`}
           >
-            <BarChart3 className="w-5 h-5" /> 3. CAS 贡献度分配
+            <BarChart3 className="w-5 h-5" /> 3. CAS Allocation
           </button>
 
           <button 
             onClick={() => setActiveTab('dual_flow')}
             className={`w-full flex items-center gap-3 p-3.5 rounded-xl font-medium transition-all duration-200 ${activeTab === 'dual_flow' ? 'bg-indigo-100 text-indigo-800 shadow-sm border border-indigo-200' : 'bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 shadow-sm'}`}
           >
-            <Layers className="w-5 h-5" /> 4. 对偶: WF 与 LF
+            <Layers className="w-5 h-5" /> 4. Dual: WF & LF
           </button>
 
           <div className="pt-4 pb-1">
-            <div className="text-xs font-bold text-slate-400 uppercase tracking-wider px-3">进阶理论 (Advanced Theory)</div>
+            <div className="text-xs font-bold text-slate-400 uppercase tracking-wider px-3">Advanced Theory</div>
           </div>
           
           <button 
             onClick={() => setActiveTab('theory_lf')}
             className={`w-full flex items-center gap-3 p-3.5 rounded-xl font-medium transition-all duration-200 ${activeTab === 'theory_lf' ? 'bg-indigo-100 text-indigo-800 shadow-sm border border-indigo-200' : 'bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 shadow-sm'}`}
           >
-            <Layers className="w-5 h-5" /> 5. Language Flow 理论
+            <Layers className="w-5 h-5" /> 5. Language Flow
           </button>
         </div>
 
-        {/* 右侧内容区 */}
+        {/* Right Content Area */}
         <div className="col-span-12 md:col-span-9 bg-white p-8 rounded-2xl shadow-sm border border-slate-200 min-h-[600px]">
           
-          {/* 1. 单独呈现之前的 Workflow DAG */}
+          {/* 1. Individual Workflow DAG Presentation */}
           {activeTab === 'workflow_dag' && (
             <div className="space-y-8 animate-in fade-in duration-500">
               <div className="border-b border-slate-200 pb-4">
                 <h2 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
                   <GitMerge className="w-6 h-6 text-indigo-600" />
-                  工作流拓扑的动态刻画 (战术层已完成状态)
+                  Dynamic Depiction of Workflow Topology (Completed Tactical Layer)
                 </h2>
-                <p className="text-slate-500 mt-2">在这里我们先将其简化展示为一个带有明确方向性箭头的 <b>DAG（有向无环图）</b> 结构。至于它的本质为什么是 <b>超图（Hypergraph）</b>，以及我们为什么最终必须用超图来建模，将在后续的理论中详细说明。</p>
+                <p className="text-slate-500 mt-2">Here we first present a simplified view using a <b>DAG (Directed Acyclic Graph)</b> structure with explicit directional arrows. The fundamental reason why this is actually a <b>Hypergraph</b>—and why we must ultimately model it as such—will be detailed in the subsequent theory section.</p>
               </div>
               
               <div className="w-full overflow-x-auto bg-slate-50 rounded-xl border border-slate-200 mt-6 shadow-inner">
@@ -121,7 +121,7 @@ const App = () => {
                     <path d="M 612 150 L 680 150" fill="none" stroke="#64748b" strokeWidth="2.5" markerEnd="url(#arrowWf1)" />
                   </svg>
 
-                  {/* Agent 节点 */}
+                  {/* Agent Nodes */}
                   <div className="absolute flex flex-col items-center w-24" style={{ left: '12px', top: '118px' }}>
                     <div className={`w-16 h-16 rounded-2xl flex items-center justify-center text-white shadow-lg z-10 relative ${agents[0].color}`}><Bot size={32}/></div>
                     <span className="mt-2 text-sm font-bold text-slate-700">{agents[0].id}</span>
@@ -156,15 +156,15 @@ const App = () => {
             </div>
           )}
 
-          {/* 2. CAS 贡献度分配 */}
+          {/* 2. CAS Contribution Allocation */}
           {activeTab === 'cas_analysis' && (
             <div className="space-y-8 animate-in fade-in duration-500">
               <div className="border-b border-slate-200 pb-4">
                 <h2 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
                   <BarChart3 className="w-6 h-6 text-indigo-600" />
-                  CAS 分配计算结果 (Allocation)
+                  CAS Allocation Results
                 </h2>
-                <p className="text-slate-500 mt-2">绕过传统 <MathNode>O(2^N)</MathNode> 采样限制，通过 SCG 框架对已完成 DAG 轨迹提取的实数偏好信号。</p>
+                <p className="text-slate-500 mt-2">Bypassing the traditional <MathNode>O(2^N)</MathNode> sampling constraints, this extracts real-number preference signals from completed DAG trajectories using the SCG framework.</p>
               </div>
               
               <div className="mt-8 space-y-5 max-w-3xl mx-auto bg-slate-50 p-6 rounded-2xl border border-slate-100">
@@ -194,37 +194,37 @@ const App = () => {
               <div className="mt-8 p-5 bg-indigo-50 border border-indigo-100 rounded-xl shadow-sm">
                 <h4 className="font-bold text-indigo-900 mb-3 flex items-center gap-2">
                    <BarChart3 className="w-5 h-5 text-indigo-600" />
-                   基于分配结果的 MAS RL 优化洞察
+                   MAS RL Optimization Insights Based on Allocation
                 </h4>
                 <div className="text-sm text-indigo-900 leading-relaxed space-y-2">
                   <p>
-                    根据最新的 CAS 计算，在本次并行 DAG 工作流中，<b>Data Analyst (A3, CAS=0.35)</b> 获得了最高分配。这表明在此次数据密集型任务轨迹中，<MathNode>h_A3</MathNode> 产出的特征空间对最终质量分数（Score: 0.92）起到了决定性作用。
+                    According to the latest CAS computation, in this parallel DAG workflow, the <b>Data Analyst (A3, CAS=0.35)</b> received the highest allocation. This indicates that in this data-intensive task trajectory, the feature space produced by <MathNode>h_A3</MathNode> played a decisive role in the final quality score (Score: 0.92).
                   </p>
                   <p>
-                    相反，处于流程末端的 <b>Logic Reviewer (A5, CAS=0.05)</b> 贡献度极低。在不执行全局反事实推理（穷举）的前提下，此实数信号即可直接喂给下游强化学习算法：在下一轮 Epoch 中，系统应尝试动态调整 A5 的 Prompt 策略，或在战术层组队（Team Formation）时将其剔除/替换，以优化整体 ROI。
+                    Conversely, the <b>Logic Reviewer (A5, CAS=0.05)</b> at the end of the pipeline contributed very little. Without executing global counterfactual reasoning (exhaustive search), this real-number signal can be directly fed into downstream reinforcement learning algorithms: in the next Epoch, the system should try dynamically adjusting A5's Prompt strategy, or exclude/replace it during Team Formation at the tactical level to optimize overall ROI.
                   </p>
                 </div>
               </div>
             </div>
           )}
 
-          {/* 3. 对偶展示：Workflow vs Language Flow */}
+          {/* 3. Dual Representation: Workflow vs Language Flow */}
           {activeTab === 'dual_flow' && (
             <div className="space-y-12 animate-in fade-in duration-500">
               
-              {/* === 上半部：Workflow 可视化 === */}
+              {/* === Top Half: Workflow Visualization === */}
               <div>
                 <div className="border-b border-slate-200 pb-3">
                   <h2 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
                     <GitMerge className="w-6 h-6 text-indigo-600" />
-                    战术层：Workflow 工作流拓扑
+                    Tactical Layer: Workflow Topology
                   </h2>
                   <p className="text-slate-500 mt-1">
-                    在此视图下，<b>节点是 Agent</b>，<b>边是交互通道</b>。展示了协作结构： <MathNode>A_1 ─e_1→ {'{A_2, A_3}'} ─e_2→ A_4 ─e_3→ A_5</MathNode>
+                    In this view, <b>nodes are Agents</b>, and <b>edges are interaction channels</b>. It illustrates the collaborative structure: <MathNode>A_1 ─e_1→ {'{A_2, A_3}'} ─e_2→ A_4 ─e_3→ A_5</MathNode>
                   </p>
                 </div>
                 
-                {/* Workflow DAG 可视化 */}
+                {/* Workflow DAG Visualization */}
                 <div className="w-full overflow-x-auto bg-slate-50 rounded-xl border border-slate-200 mt-6 shadow-inner">
                   <div className="relative min-w-[800px] h-[300px] mx-auto">
                     <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 800 300" style={{ zIndex: 0 }}>
@@ -241,7 +241,7 @@ const App = () => {
                       <path d="M 612 150 L 680 150" fill="none" stroke="#64748b" strokeWidth="2.5" markerEnd="url(#arrowWf2)" />
                     </svg>
 
-                    {/* Agent 节点 */}
+                    {/* Agent Nodes */}
                     <div className="absolute flex flex-col items-center w-24" style={{ left: '12px', top: '118px' }}>
                       <div className={`w-16 h-16 rounded-2xl flex items-center justify-center text-white shadow-lg z-10 relative ${agents[0].color}`}><Bot size={32}/></div>
                       <span className="mt-2 text-sm font-bold text-slate-700">{agents[0].id}</span>
@@ -270,24 +270,24 @@ const App = () => {
                 </div>
               </div>
 
-              {/* === 下半部：Language Flow 可视化 === */}
+              {/* === Bottom Half: Language Flow Visualization === */}
               <div>
                 <div className="border-b border-slate-200 pb-3">
                   <h2 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
                     <Layers className="w-6 h-6 text-emerald-600" />
-                    对偶展示：Language Flow 语言流超图
+                    Dual Representation: Language Flow Hypergraph
                   </h2>
                   <p className="text-slate-500 mt-1">
-                    在此对偶视图下，<b>节点是语义状态 (Semantic State)</b>，<b>边是 Agent 的变换算子</b>。<br/>
-                    清晰揭示了语义演化过程：<MathNode>l_0 ─h_A1→ l_e1 ─h_A2, h_A3→ l_e2 ─h_A4→ l_e3 ─h_A5→ l_out</MathNode>
+                    In this dual view, <b>nodes are Semantic States</b>, and <b>edges are Agent transformation operators</b>.<br/>
+                    It clearly reveals the process of semantic evolution: <MathNode>l_0 ─h_A1→ l_e1 ─h_A2, h_A3→ l_e2 ─h_A4→ l_e3 ─h_A5→ l_out</MathNode>
                   </p>
                 </div>
                 
-                {/* Language Flow 可视化 */}
+                {/* Language Flow Visualization */}
                 <div className="w-full overflow-x-auto bg-emerald-50/50 rounded-xl border border-emerald-200 mt-6 shadow-inner">
                   <div className="relative min-w-[800px] h-[300px] mx-auto">
                     
-                    {/* SVG 连线 (现在代表 Agent 算子) */}
+                    {/* SVG Connections (now representing Agent operators) */}
                     <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 800 300" style={{ zIndex: 0 }}>
                       <defs>
                         <marker id="arrowLf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -301,7 +301,7 @@ const App = () => {
                       <path d="M 690 150 L 730 150" fill="none" stroke="#10b981" strokeWidth="4" strokeDasharray="6,4" markerEnd="url(#arrowLf)" />
                     </svg>
 
-                    {/* Agent 算子标注 (放在连线上方) */}
+                    {/* Agent Operator Annotations (Placed above connections) */}
                     <div className="absolute text-xs font-bold text-emerald-800 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded shadow-sm" style={{ left: '155px', top: '125px' }}>
                       {agents[0].sym} ({agents[0].id})
                     </div>
@@ -318,41 +318,41 @@ const App = () => {
                       {agents[4].sym}
                     </div>
 
-                    {/* 语义状态节点 (Semantic States) */}
+                    {/* Semantic State Nodes */}
                     <div className="absolute flex flex-col items-center w-20" style={{ left: '40px', top: '120px' }}>
                       <div className="w-14 h-16 bg-white border-2 border-emerald-400 flex items-center justify-center rounded shadow-md z-10 relative">
                         <FileText className="text-emerald-500" size={24}/>
                       </div>
                       <span className="mt-2 text-sm font-bold text-emerald-800 bg-emerald-100 px-2 rounded">l_0</span>
-                      <span className="text-[10px] text-emerald-600 leading-tight text-center mt-1">初始输入</span>
+                      <span className="text-[10px] text-emerald-600 leading-tight text-center mt-1">Initial Input</span>
                     </div>
-                    <div className="absolute flex flex-col items-center w-20" style={{ left: '230px', top: '120px' }}>
+                    <div className="absolute flex flex-col items-center w-24" style={{ left: '220px', top: '120px' }}>
                       <div className="w-14 h-16 bg-white border-2 border-emerald-400 flex items-center justify-center rounded shadow-md z-10 relative">
                         <FileText className="text-emerald-500" size={24}/>
                       </div>
                       <span className="mt-2 text-sm font-bold text-emerald-800 bg-emerald-100 px-2 rounded">l_e1</span>
-                      <span className="text-[10px] text-emerald-600 leading-tight text-center mt-1">初步方案</span>
+                      <span className="text-[10px] text-emerald-600 leading-tight text-center mt-1">Initial Plan</span>
                     </div>
-                    <div className="absolute flex flex-col items-center w-24" style={{ left: '460px', top: '120px' }}>
+                    <div className="absolute flex flex-col items-center w-32" style={{ left: '440px', top: '120px' }}>
                       <div className="w-16 h-16 bg-emerald-100 border-2 border-emerald-500 flex items-center justify-center rounded-lg shadow-md z-10 relative">
                         <Layers className="text-emerald-600" size={28}/>
                       </div>
                       <span className="mt-2 text-sm font-bold text-emerald-800 bg-emerald-100 px-2 rounded">l_e2</span>
-                      <span className="text-[10px] text-emerald-600 leading-tight text-center mt-1">多路汇聚语义<br/>(A2与A3分析结果)</span>
+                      <span className="text-[10px] text-emerald-600 leading-tight text-center mt-1">Aggregated Semantics<br/>(A2 & A3 Result)</span>
                     </div>
-                    <div className="absolute flex flex-col items-center w-20" style={{ left: '610px', top: '120px' }}>
+                    <div className="absolute flex flex-col items-center w-24" style={{ left: '595px', top: '120px' }}>
                       <div className="w-14 h-16 bg-white border-2 border-emerald-400 flex items-center justify-center rounded shadow-md z-10 relative">
                         <FileText className="text-emerald-500" size={24}/>
                       </div>
                       <span className="mt-2 text-sm font-bold text-emerald-800 bg-emerald-100 px-2 rounded">l_e3</span>
-                      <span className="text-[10px] text-emerald-600 leading-tight text-center mt-1">初稿文本</span>
+                      <span className="text-[10px] text-emerald-600 leading-tight text-center mt-1">Draft Text</span>
                     </div>
-                    <div className="absolute flex flex-col items-center w-20" style={{ left: '730px', top: '120px' }}>
+                    <div className="absolute flex flex-col items-center w-24" style={{ left: '715px', top: '120px' }}>
                       <div className="w-14 h-16 bg-emerald-600 border-2 border-emerald-800 flex items-center justify-center rounded shadow-md z-10 relative text-white font-bold text-xs">
                         <FileOutput size={24} />
                       </div>
                       <span className="mt-2 text-sm font-bold text-emerald-800 bg-emerald-100 px-2 rounded">l_out</span>
-                      <span className="text-[10px] text-emerald-600 leading-tight text-center mt-1">最终输出</span>
+                      <span className="text-[10px] text-emerald-600 leading-tight text-center mt-1">Final Output</span>
                     </div>
                   </div>
                 </div>
@@ -360,167 +360,167 @@ const App = () => {
             </div>
           )}
 
-          {/* 4. SCG 理论框架 */}
+          {/* 4. SCG Theory Framework */}
           {activeTab === 'theory_scg' && (
             <div className="space-y-6 animate-in fade-in duration-500 text-slate-800 leading-relaxed">
               <div className="border-b border-slate-200 pb-4 mb-6">
                 <h2 className="text-2xl font-bold flex items-center gap-2">
                   <BookOpen className="w-6 h-6 text-indigo-600" />
-                  理论支撑 1：多智能体 LLM 协作分析框架 (SCG)
+                  Theory 1: Multi-Agent LLM Cooperative Analysis Framework (SCG)
                 </h2>
               </div>
 
               <div className="bg-slate-50 p-6 rounded-xl border border-slate-200 space-y-3">
-                <h3 className="text-lg font-bold text-slate-900 border-l-4 border-indigo-500 pl-3">1. 背景：在预测与优化前，我们必须找到评估的“抓手”</h3>
-                <p>我们现在的核心目标是试图分析多智能体LLM。多智能体LLM最大的痛点在哪？首先，它的基础模型是黑盒；其次，它的输出具有高度随机性。这意味着我们很难从正面去“预测”它的结果。</p>
-                <p>但与之相对，我们可以换个思路：去评估和分析一个“已经产生”的结果。或者说，<b>在我们试图去预测、或者优化一个系统前，必须先建立一个用于评估的“抓手”。</b></p>
-                <p>因此，本框架的出发点就是：对于一个已经完成的任务，我们能够进行事后分析。特别地，我们希望能精确量化“谁的作用更重要”（也就是解决 Allocation Problem）。只有把这个问题解决了，后续才会真正涉及到战术层、战略层的组队（Team Formation）与任务执行。</p>
+                <h3 className="text-lg font-bold text-slate-900 border-l-4 border-indigo-500 pl-3">1. Background: Before predicting and optimizing, we must find an evaluation "anchor"</h3>
+                <p>Our current core objective is to analyze multi-agent LLMs. What are the major pain points? First, the foundation model is a black box; second, its output is highly random. This means it is difficult to "predict" its results directly.</p>
+                <p>In contrast, we can change our approach: evaluate and analyze an "already generated" result. In other words, <b>before we attempt to predict or optimize a system, we must establish an "anchor" (handle/metric) for evaluation.</b></p>
+                <p>Therefore, the starting point of this framework is: for a completed task, we can conduct a post-hoc analysis. Specifically, we want to precisely quantify "who played a more important role" (i.e., solving the Allocation Problem). Only after solving this problem can we truly address Team Formation and task execution at the tactical and strategic levels.</p>
               </div>
 
               <div className="bg-slate-50 p-6 rounded-xl border border-slate-200 space-y-3">
-                <h3 className="text-lg font-bold text-slate-900 border-l-4 border-purple-500 pl-3">2. 难点：超图建模太难，我们先聚焦已完成的战术层</h3>
-                <p>目前，我们希望先聚焦于分析一个“已完成”的战术层。</p>
-                <p>这里的难点在于：如果我们一上来就试图分析战略和战术两层的动态交互，就不可避免地需要去预测黑盒的输出。这在数学上极难建模。特别是，战略层的静态结构往往是一个 Workflow（工作流），而不是简单的 Set（集合）。Workflow 天然包含顺序，甚至超越了线性顺序，本质上是一个<b>超图（Hypergraph）</b>。</p>
-                <p>要去刻画一个超图的动态演化更是难上加难——除非我们假设它是静态或自组织的，但这又会丢失复杂的协作关联。刻画两层动态确实是我们未来的宏伟目标，但眼下，我们必须先回答第一个问题：<b>证明对于一个已经完成的多智能体LLM任务，我们有能力进行有效分析。</b>这就引出了我们当前的 SCG 框架。</p>
+                <h3 className="text-lg font-bold text-slate-900 border-l-4 border-purple-500 pl-3">2. Challenge: Hypergraph modeling is too difficult; let's first focus on the completed tactical layer</h3>
+                <p>Currently, we hope to first focus on analyzing a "completed" tactical layer.</p>
+                <p>The difficulty here lies in the fact that if we immediately try to analyze the dynamic interaction of both the strategic and tactical layers, we will inevitably need to predict the output of the black box. This is extremely difficult to model mathematically. In particular, the static structure of the strategic layer is often a Workflow, rather than a simple Set. A Workflow naturally involves sequences, and even transcends linear sequences, making it essentially a <b>Hypergraph</b>.</p>
+                <p>Depicting the dynamic evolution of a hypergraph is even more challenging—unless we assume it is static or self-organizing, which would cause us to lose complex collaborative associations. Characterizing two-layer dynamics is indeed our grand goal for the future, but right now, we must first answer the primary question: <b>proving that we have the capability to effectively analyze a completed multi-agent LLM task.</b> This leads us to our current SCG framework.</p>
               </div>
 
               <div className="bg-slate-50 p-6 rounded-xl border border-slate-200 space-y-3">
-                <h3 className="text-lg font-bold text-slate-900 border-l-4 border-red-500 pl-3">3. 区别：为什么 SCG 必须抛弃传统 CG 的 v(S) 和 2^N 采样？</h3>
-                <p>那么，我们的 SCG（协作博弈分析）和传统的 CG（Cooperative Game）有什么根本区别？</p>
-                <p>第一点也是最核心的一点：<b>在 SCG 中，传统的特征函数 <MathNode>v(S)</MathNode> 没有定义。</b>首先，用简单的集合 <MathNode>S</MathNode> 来生搬硬套 LLM 的工作流本来就不合理，因为刚提到过，LLM MAS 的合作架构是超图。其次，即便我们假设有 <MathNode>S</MathNode>，<MathNode>v(S)</MathNode> 的值也极难获取。</p>
-                <p>抛开 LLM 的随机性不谈，<MathNode>v(S)</MathNode> 的本质是把所有可能的子集都映射到一个实数上。在 LLM 环境中，为了得到这个实数，我们需要对所有的子集进行反事实推理（Counterfactual Reasoning），<b>采样的次数高达 <MathNode>2<sup>N</sup></MathNode> 次</b>。考虑到多智能体 LLM 耗时长且极不稳定，这种指数级的采样成本是绝对无法忍受的。</p>
+                <h3 className="text-lg font-bold text-slate-900 border-l-4 border-red-500 pl-3">3. Difference: Why must SCG abandon traditional CG's v(S) and 2^N sampling?</h3>
+                <p>So, what is the fundamental difference between our SCG (Cooperative Game Analysis) and traditional CG (Cooperative Game)?</p>
+                <p>The first and most critical point: <b>in SCG, the traditional characteristic function <MathNode>v(S)</MathNode> is undefined.</b> First, blindly applying a simple set <MathNode>S</MathNode> to an LLM workflow is unreasonable because, as mentioned earlier, the cooperative architecture of LLM MAS is a hypergraph. Second, even if we assume <MathNode>S</MathNode> exists, the value of <MathNode>v(S)</MathNode> is extremely difficult to obtain.</p>
+                <p>Setting aside the randomness of LLMs, the essence of <MathNode>v(S)</MathNode> is mapping all possible subsets to a real number. In an LLM environment, to obtain this real number, we need to perform Counterfactual Reasoning on all subsets, resulting in a <b>sampling count of up to <MathNode>2<sup>N</sup></MathNode></b>. Given that multi-agent LLMs are time-consuming and highly unstable, this exponential sampling cost is absolutely unbearable.</p>
               </div>
 
               <div className="bg-slate-50 p-6 rounded-xl border border-slate-200 space-y-3">
-                <h3 className="text-lg font-bold text-slate-900 border-l-4 border-emerald-500 pl-3">4. 关系：殊途同归，我们都需要那个作为“偏好信号”的实数</h3>
-                <p>既然区别这么大，SCG 和 CG 之间还存在什么关联？</p>
-                <p>核心共同点在于：<b>我们都希望能赋予工作流中的每个个体一个“实数”。</b>在传统 CG 中，这被称为分配（Allocation，例如沙普利值），目的是让 player 觉得公平而不离开。在我们的 SCG 中，我们同样称其为 <b>CAS 或者 Allocation</b>。</p>
-                <p>说到底，用一个单一实数来概括复杂的智能体行为，虽然是一种降维，但它恰恰构成了一个极强的“偏好信号”。<b>在 MAS RL 中，我们不仅极其需要这个明确的实数信号来作为 Reward 指导 LLM 个体进行自我优化，同时，这个偏好信号也将作为后续战术层、战略层组队形成（Team Formation）的重要依据。</b></p>
+                <h3 className="text-lg font-bold text-slate-900 border-l-4 border-emerald-500 pl-3">4. Relationship: Different paths, same destination—we all need that real number as a "preference signal"</h3>
+                <p>Given such vast differences, what connects SCG and CG?</p>
+                <p>The core commonality is: <b>we both desire to assign a "real number" to every individual in the workflow.</b> In traditional CG, this is called Allocation (e.g., Shapley Value), aiming to make players feel fairly treated so they don't leave. In our SCG, we likewise refer to it as <b>CAS or Allocation</b>.</p>
+                <p>Ultimately, summarizing complex agent behaviors with a single real number is a form of dimensionality reduction, but it forms an extremely strong "preference signal". <b>In MAS RL, we desperately need this explicit real-number signal to act as a Reward guiding individual LLMs to self-optimize. Meanwhile, this preference signal will also serve as an important basis for subsequent Team Formation at the tactical and strategic levels.</b></p>
                 <div className="mt-4 pt-4 border-t border-slate-200 font-bold text-indigo-700 text-lg text-center">
-                  所以，再次明确我们第一阶段的任务底线：我们只需要能够分析一个“已经完成”的任务。<br/>为了跑通这个逻辑，我们先从最简单的工作流开始。
+                  Therefore, let's clarify our baseline task for the first phase again: we only need to be able to analyze an "already completed" task.<br/>To run this logic through, we start with the simplest workflows.
                 </div>
               </div>
             </div>
           )}
 
-          {/* 5. Language Flow 对偶理论文本 */}
+          {/* 5. Language Flow Dual Theory Text */}
           {activeTab === 'theory_lf' && (
             <div className="space-y-8 animate-in fade-in duration-500 text-slate-800 leading-relaxed">
               <div className="border-b border-slate-200 pb-4 mb-6">
                 <h2 className="text-2xl font-bold flex items-center gap-2">
                   <Layers className="w-6 h-6 text-indigo-600" />
-                  理论支撑 2：从 LLM 输入输出到对偶 Language Flow
+                  Theory 2: From LLM I/O to Dual Language Flow
                 </h2>
                 <p className="text-slate-500 mt-2 text-sm">
-                  为了刻画多智能体 LLM 系统中的信息传递与语义演化，本文从单个 LLM 模块的输入输出关系出发，逐步定义整体的 workflow 结构，并进一步给出其在语义层上的对偶表示，即 language flow。核心目标在于区分两个互补层面：workflow 用于描述主体之间的计算连接关系，language flow 用于描述语义状态沿这些连接关系的生成、传递、聚合、广播与演化过程。
+                  To delineate information transfer and semantic evolution in multi-agent LLM systems, this text begins with the input/output relationships of a single LLM module, progressively defines the overall workflow structure, and further provides its dual representation at the semantic level: the Language Flow. The core objective is to distinguish between two complementary layers: the workflow describes the computational connections between agents, while the language flow describes the generation, transmission, aggregation, broadcasting, and evolution of semantic states along these connections.
                 </p>
               </div>
 
-              {/* 1. LLM 的输入输出、调用实例与语义状态 */}
+              {/* 1. LLM I/O, Call Instances, and Semantic States */}
               <section className="space-y-4">
-                <h3 className="text-xl font-bold text-slate-900 border-l-4 border-indigo-500 pl-3">1. LLM 的输入输出、调用实例与语义状态</h3>
+                <h3 className="text-xl font-bold text-slate-900 border-l-4 border-indigo-500 pl-3">1. LLM I/O, Call Instances, and Semantic States</h3>
                 <p className="text-sm">
-                  在实际系统中，一个 LLM 模块接收上下文并生成新的自然语言输出。实现层面的输入与输出通常表现为 prompt、message 或文本字符串；但在理论建模中，若直接停留在原始文本层面，则难以统一描述拼接、摘要、压缩、裁剪、检索增强、广播、记忆注入等机制。基于这一考虑，本文将一次调用中实际被接收和传递的内容统一建模为<b>语义状态（semantic state）</b>。
+                  In actual systems, an LLM module receives context and generates new natural language output. At the implementation level, inputs and outputs typically manifest as prompts, messages, or text strings; however, in theoretical modeling, staying purely at the raw text level makes it difficult to uniformly describe mechanisms like concatenation, summarization, compression, truncation, retrieval augmentation, broadcasting, and memory injection. Based on this consideration, we uniformly model the content actually received and transmitted during a single call as a <b>semantic state</b>.
                 </p>
 
-                {/* Definition: 语义状态空间 */}
+                {/* Definition: Semantic State Space */}
                 <div className="bg-blue-50 border border-blue-200 rounded-lg p-5 mt-4">
                   <h4 className="font-bold text-blue-900 flex items-center gap-2 mb-2">
                     <span className="bg-blue-200 text-blue-800 text-xs px-2 py-1 rounded">Definition</span>
-                    语义状态空间
+                    Semantic State Space
                   </h4>
                   <p className="text-sm text-blue-900">
-                    设 <MathNode>𝒳</MathNode> 为一个语义状态空间。<MathNode>𝒳</MathNode> 中的元素表示在 workflow 运行过程中形成、并可在某个调用位置上被接收、处理和传递的语义内容。
+                    Let <MathNode>𝒳</MathNode> be a semantic state space. The elements in <MathNode>𝒳</MathNode> represent the semantic content formed during workflow execution that can be received, processed, and transmitted at a certain call position.
                   </p>
                   <p className="text-sm text-blue-900 mt-2">
-                    更具体地说，语义状态并不要求对应单个自然语言句子，也不要求保留其原始文本形态。只要某部分内容在系统执行过程中被整理为某次调用的输入，它都可被视为一个语义状态。
+                    More specifically, a semantic state does not need to correspond to a single natural language sentence, nor does it need to preserve its raw text format. As long as some content is organized as input for a call during system execution, it can be viewed as a semantic state.
                   </p>
                 </div>
 
                 <p className="text-sm mt-4">
-                  在此基础上，我们将一次具体的 LLM 执行视为一个<b>调用实例（call instance）</b>。设智能体 <MathNode>a</MathNode> 在整个 workflow 的实现过程中保持一组相对稳定的代理条件，记为 <MathNode>θ<sup>a</sup></MathNode>。
-                  对于某一次具体执行位置 <MathNode>u</MathNode>，记其接收到的输入语义状态与产生的输出语义状态分别为 <MathNode>x<sub>u</sub>, y<sub>u</sub> ∈ 𝒳</MathNode>。则该次调用满足：
+                  Building upon this, we treat a specific LLM execution as a <b>call instance</b>. Let agent <MathNode>a</MathNode> maintain a relatively stable set of agent conditions during the workflow implementation, denoted as <MathNode>θ<sup>a</sup></MathNode>.
+                  For a specific execution position <MathNode>u</MathNode>, denote the received input semantic state and the generated output semantic state as <MathNode>x<sub>u</sub>, y<sub>u</sub> ∈ 𝒳</MathNode>, respectively. The call satisfies:
                 </p>
                 <MathBlock>y<sub>u</sub> = F<sup>a</sup>(x<sub>u</sub>; θ<sup>a</sup>)</MathBlock>
                 <p className="text-sm">
-                  因此，一个步骤级调用实例可记为 <MathNode>u = (a, x<sub>u</sub>, y<sub>u</sub>)</MathNode>。
+                  Thus, a step-level call instance can be denoted as <MathNode>u = (a, x<sub>u</sub>, y<sub>u</sub>)</MathNode>.
                 </p>
 
                 {/* Remark: Relation to languageflow */}
                 <div className="bg-slate-100 border-l-4 border-slate-400 p-4 mt-4 text-sm text-slate-700 italic">
                   <span className="font-bold not-italic">Remark [Relation to languageflow]: </span>
-                  从结构上看，一个步骤实例 <MathNode>u</MathNode> 不仅刻画了一次具体的调用过程，也隐含地定义了一个从输入语义状态到输出语义状态的局部变换关系。因此，在后续引入 language flow 的超图表示时，每个步骤实例 <MathNode>u</MathNode> 将被刻画为一个语义变换单元，并对应于 language flow 中的一条超边。
+                  Structurally, a step instance <MathNode>u</MathNode> not only characterizes a specific call process but also implicitly defines a local transformation relationship from an input semantic state to an output semantic state. Therefore, when introducing the hypergraph representation of the language flow later, each step instance <MathNode>u</MathNode> will be characterized as a semantic transformation unit, corresponding to a hyperedge in the language flow.
                 </div>
               </section>
 
-              {/* 2. Workflow 的超图表示 */}
+              {/* 2. Hypergraph Representation of Workflow */}
               <section className="space-y-4 pt-6 border-t border-slate-100">
-                <h3 className="text-xl font-bold text-slate-900 border-l-4 border-indigo-500 pl-3">2. Workflow 的超图表示</h3>
+                <h3 className="text-xl font-bold text-slate-900 border-l-4 border-indigo-500 pl-3">2. Hypergraph Representation of Workflow</h3>
                 <p className="text-sm">
-                  在多智能体系统中，单个 LLM 的调用通常嵌入在一个更大的<b>结构化协作流程</b>之中。为了统一表示一对一、一对多、多对一以及多对多的步骤连接关系，本文将 workflow 建模为一个有向超图。
+                  In multi-agent systems, a single LLM call is typically embedded within a larger <b>structured collaborative process</b>. To uniformly represent 1-to-1, 1-to-N, N-to-1, and N-to-N step connections, this paper models the workflow as a directed hypergraph.
                 </p>
 
-                {/* Definition: Workflow 超图 */}
+                {/* Definition: Workflow Hypergraph */}
                 <div className="bg-blue-50 border border-blue-200 rounded-lg p-5 mt-4">
                   <h4 className="font-bold text-blue-900 flex items-center gap-2 mb-2">
                     <span className="bg-blue-200 text-blue-800 text-xs px-2 py-1 rounded">Definition</span>
-                    Workflow 超图
+                    Workflow Hypergraph
                   </h4>
                   <p className="text-sm text-blue-900">
-                    设 <MathNode>V</MathNode> 为 workflow 中协作步骤的集合。每个节点 <MathNode>u ∈ V</MathNode> 表示流程中的一个局部步骤。定义
+                    Let <MathNode>V</MathNode> be the set of collaborative steps in the workflow. Each node <MathNode>u ∈ V</MathNode> represents a local step in the process. Define
                   </p>
                   <MathBlock>𝒲 = (V, E)</MathBlock>
                   <p className="text-sm text-blue-900">
-                    为一个有向超图，其中每条超边 <MathNode>e ∈ E</MathNode> 写作
+                    as a directed hypergraph, where each hyperedge <MathNode>e ∈ E</MathNode> is written as
                   </p>
                   <MathBlock>e = (src(e), tgt(e)), &nbsp;&nbsp; src(e) ⊆ V, &nbsp;&nbsp; tgt(e) ⊆ V.</MathBlock>
                   <p className="text-sm text-blue-900">
-                    其中，<MathNode>src(e)</MathNode> 表示该超边的上游步骤集合，<MathNode>tgt(e)</MathNode> 表示其下游步骤集合。该结构允许多个上游步骤的输出共同作用于多个下游步骤。
+                    Here, <MathNode>src(e)</MathNode> represents the set of upstream steps for the hyperedge, and <MathNode>tgt(e)</MathNode> represents the set of downstream steps. This structure allows outputs from multiple upstream steps to jointly act upon multiple downstream steps.
                   </p>
                 </div>
 
-                {/* Definition: 上游聚合算子 */}
+                {/* Definition: Upstream Aggregation Operator */}
                 <div className="bg-blue-50 border border-blue-200 rounded-lg p-5 mt-4">
                   <h4 className="font-bold text-blue-900 flex items-center gap-2 mb-2">
                     <span className="bg-blue-200 text-blue-800 text-xs px-2 py-1 rounded">Definition</span>
-                    上游聚合算子
+                    Upstream Aggregation Operator
                   </h4>
                   <p className="text-sm text-blue-900">
-                    对任意节点 <MathNode>u ∈ V</MathNode>，记其上游节点集合为
+                    For any node <MathNode>u ∈ V</MathNode>, denote its upstream node set as
                   </p>
                   <MathBlock>pa(u) = {'{'}v ∈ V : ∃ e ∈ E, v ∈ src(e), u ∈ tgt(e){'}'}</MathBlock>
-                  <p className="text-sm text-blue-900">定义聚合映射</p>
+                  <p className="text-sm text-blue-900">Define the aggregation mapping</p>
                   <MathBlock>Γ<sub>u</sub> : 𝒳<sup>|pa(u)|</sup> → 𝒳</MathBlock>
-                  <p className="text-sm text-blue-900">用于将所有上游输出状态组合为节点 <MathNode>u</MathNode> 的输入状态，即</p>
+                  <p className="text-sm text-blue-900">used to combine all upstream output states into the input state for node <MathNode>u</MathNode>, i.e.,</p>
                   <MathBlock>x<sub>u</sub> = Γ<sub>u</sub>( {'{'}y<sub>v</sub> : v ∈ pa(u){'}'} )</MathBlock>
                 </div>
               </section>
 
-              {/* 3. 从 Workflow 到 Language Flow */}
+              {/* 3. From Workflow to Language Flow */}
               <section className="space-y-4 pt-6 border-t border-slate-100">
-                <h3 className="text-xl font-bold text-slate-900 border-l-4 border-indigo-500 pl-3">3. 从 Workflow 到 Language Flow (对偶互换)</h3>
+                <h3 className="text-xl font-bold text-slate-900 border-l-4 border-indigo-500 pl-3">3. From Workflow to Language Flow (Dual Swap)</h3>
                 <p className="text-sm">
-                  对于 workflow 超图，我们考虑其对偶超图。该对偶超图将 workflow 中的节点与超边交换角色，并保持二者的关联关系。本文将这一对偶超图称为 <em>language flow</em>。
+                  For a workflow hypergraph, we consider its dual hypergraph. This dual hypergraph swaps the roles of nodes and hyperedges in the workflow while preserving their incidence relationships. We refer to this dual hypergraph as the <em>language flow</em>.
                 </p>
                 <p className="text-sm">
-                  给定 workflow 超图 <MathNode>𝒲 = (V, E)</MathNode>，定义其对偶超图 <MathNode>𝒯 = (L, ℋ)</MathNode>，其中
+                  Given the workflow hypergraph <MathNode>𝒲 = (V, E)</MathNode>, define its dual hypergraph <MathNode>𝒯 = (L, ℋ)</MathNode>, where
                 </p>
                 <MathBlock>L = {'{'}l<sub>e</sub> : e ∈ E{'}'}, &nbsp;&nbsp;&nbsp;&nbsp; ℋ = {'{'}h<sub>u</sub> : u ∈ V{'}'}</MathBlock>
-                <p className="text-sm">也就是说：</p>
+                <p className="text-sm">That is to say:</p>
                 <ul className="list-disc pl-5 space-y-1 text-sm text-slate-700">
-                  <li>workflow 中的每条超边 <MathNode>e ∈ E</MathNode>，在 language flow 中对应一个语义状态（节点） <MathNode>l<sub>e</sub> ∈ L</MathNode>；</li>
-                  <li>workflow 中的每个节点 <MathNode>u ∈ V</MathNode>，在 language flow 中对应一条超边（变换算子） <MathNode>h<sub>u</sub> ∈ ℋ</MathNode>。</li>
+                  <li>Every hyperedge <MathNode>e ∈ E</MathNode> in the workflow corresponds to a semantic state (node) <MathNode>l<sub>e</sub> ∈ L</MathNode> in the language flow;</li>
+                  <li>Every node <MathNode>u ∈ V</MathNode> in the workflow corresponds to a hyperedge (transformation operator) <MathNode>h<sub>u</sub> ∈ ℋ</MathNode> in the language flow.</li>
                 </ul>
 
-                {/* Table: Workflow 与 Language Flow 对应关系 */}
+                {/* Table: Workflow vs Language Flow */}
                 <div className="mt-8 mb-6">
-                  <h4 className="text-center font-bold text-slate-700 mb-4">Table: Workflow 与其对偶 language flow 的对应关系</h4>
+                  <h4 className="text-center font-bold text-slate-700 mb-4">Table: Correspondence between Workflow and Dual Language Flow</h4>
                   <div className="overflow-x-auto max-w-2xl mx-auto border border-slate-200 rounded-lg">
                     <table className="min-w-full divide-y divide-slate-200 text-sm">
                       <thead className="bg-slate-50">
                         <tr>
-                          <th className="px-6 py-3 text-left font-bold text-slate-700 uppercase tracking-wider">Language Flow (语义流)</th>
-                          <th className="px-6 py-3 text-left font-bold text-slate-700 uppercase tracking-wider">Workflow (工作流)</th>
+                          <th className="px-6 py-3 text-left font-bold text-slate-700 uppercase tracking-wider">Language Flow</th>
+                          <th className="px-6 py-3 text-left font-bold text-slate-700 uppercase tracking-wider">Workflow</th>
                         </tr>
                       </thead>
                       <tbody className="bg-white divide-y divide-slate-200">
@@ -541,29 +541,29 @@ const App = () => {
                   </div>
                 </div>
 
-                {/* Example: 带记忆的两轮 Debate */}
+                {/* Example: Two-Round Debate with Memory */}
                 <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-6 mt-8 shadow-sm">
                   <h4 className="font-bold text-emerald-900 flex items-center gap-2 mb-4 text-lg">
                     <span className="bg-emerald-200 text-emerald-800 text-xs px-2 py-1 rounded uppercase tracking-wide">Example</span>
-                    带记忆的两轮 Debate (辩论)：Workflow 与 Language Flow 的超图对偶展现
+                    Two-Round Debate with Memory: Hypergraph Dual Representation
                   </h4>
                   <div className="space-y-4 text-sm text-emerald-900 leading-relaxed">
-                    <p>考虑一个多智能体两轮辩论（Debate）场景。系统包含正方 <MathNode>A</MathNode>、反方 <MathNode>B</MathNode> 和裁判 <MathNode>J</MathNode>。</p>
-                    <p>按照本文理论，<b>Memory (记忆) 并非特殊实体，而是历史语义状态在后续步骤中的“跨层重用”</b>。设初始辩题输入为 <MathNode>l_0</MathNode>：</p>
+                    <p>Consider a multi-agent two-round Debate scenario. The system includes Pro <MathNode>A</MathNode>, Con <MathNode>B</MathNode>, and Judge <MathNode>J</MathNode>.</p>
+                    <p>According to this theory, <b>Memory is not a special entity, but rather a "cross-layer reuse" of historical semantic states in subsequent steps</b>. Let the initial debate topic input be <MathNode>l_0</MathNode>:</p>
                     
                     <ul className="list-disc pl-5 space-y-2">
-                      <li><b>Round 1：</b>正方 <MathNode>A_1</MathNode> 根据 <MathNode>l_0</MathNode> 生成一辩发言 <MathNode>l_1</MathNode>；随后，反方 <MathNode>B_1</MathNode> 接收 <MathNode>{'{'}l_0, l_1{'}'}</MathNode> 生成一辩反驳 <MathNode>l_2</MathNode>。</li>
-                      <li><b>Round 2 (带记忆)：</b>正方 <MathNode>A_2</MathNode> 再次发言。此时其上下文不仅包含对手的反驳 <MathNode>l_2</MathNode>，还<b>重新注入了自己 R1 的发言 <MathNode>l_1</MathNode> 作为局部记忆</b>。因此，在组合输入 <MathNode>{'{'}l_1, l_2{'}'}</MathNode> 下，<MathNode>A_2</MathNode> 生成二辩发言 <MathNode>l_3</MathNode>。同理，<MathNode>B_2</MathNode> 在输入 <MathNode>{'{'}l_2, l_3{'}'}</MathNode> 下生成二辩发言 <MathNode>l_4</MathNode>。</li>
-                      <li><b>总结裁决：</b>裁判 <MathNode>J</MathNode> 综合全场发言 <MathNode>{'{'}l_1, l_2, l_3, l_4{'}'}</MathNode>，输出最终裁决 <MathNode>l_out</MathNode>。</li>
+                      <li><b>Round 1:</b> Pro <MathNode>A_1</MathNode> generates 1st argument <MathNode>l_1</MathNode> based on <MathNode>l_0</MathNode>; subsequently, Con <MathNode>B_1</MathNode> receives <MathNode>{'{'}l_0, l_1{'}'}</MathNode> and generates 1st rebuttal <MathNode>l_2</MathNode>.</li>
+                      <li><b>Round 2 (w/ Memory):</b> Pro <MathNode>A_2</MathNode> speaks again. Its context now not only contains the opponent's rebuttal <MathNode>l_2</MathNode>, but also <b>re-injects its own R1 argument <MathNode>l_1</MathNode> as local memory</b>. Thus, under the combined input <MathNode>{'{'}l_1, l_2{'}'}</MathNode>, <MathNode>A_2</MathNode> generates 2nd argument <MathNode>l_3</MathNode>. Similarly, <MathNode>B_2</MathNode> generates 2nd argument <MathNode>l_4</MathNode> under input <MathNode>{'{'}l_2, l_3{'}'}</MathNode>.</li>
+                      <li><b>Final Verdict:</b> Judge <MathNode>J</MathNode> synthesizes all arguments <MathNode>{'{'}l_1, l_2, l_3, l_4{'}'}</MathNode> to output the final verdict <MathNode>l_out</MathNode>.</li>
                     </ul>
 
-                    {/* === 视角 1：Workflow 工作流超图 === */}
+                    {/* === Perspective 1: Workflow Hypergraph === */}
                     <div className="mt-8 mb-4 w-full overflow-x-auto bg-slate-50 rounded-xl border border-slate-200 shadow-inner pt-4 pb-2">
                       <div className="text-center text-slate-800 font-bold text-sm mb-2 flex justify-center items-center gap-2">
                         <GitMerge className="w-4 h-4 text-indigo-500" />
-                        视角一：Workflow 工作流超图
+                        Perspective 1: Workflow Hypergraph
                       </div>
-                      <p className="text-center text-xs text-slate-500 mb-4 px-4">节点为 Agent 步骤。超边（连线）为输出信号的“广播分发”（例如 $A_1$ 的输出同时被 $B_1, A_2, J$ 接收）。</p>
+                      <p className="text-center text-xs text-slate-500 mb-4 px-4">Nodes are Agent steps. Hyperedges (lines) act as "broadcast distributions" of output signals (e.g., $A_1$'s output is received simultaneously by $B_1, A_2, J$).</p>
 
                       <div className="relative min-w-[800px] h-[280px] mx-auto">
                         <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 800 280" style={{ zIndex: 0 }}>
@@ -572,58 +572,58 @@ const App = () => {
                               <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
                             </marker>
                           </defs>
-                          {/* A1 输出广播 */}
+                          {/* A1 Output Broadcast */}
                           <path d="M 100 140 L 180 140" fill="none" stroke="#64748b" strokeWidth="2.5" markerEnd="url(#arrowWfDb)" />
                           <path d="M 80 110 C 150 20, 290 20, 360 110" fill="none" stroke="#64748b" strokeWidth="2.5" markerEnd="url(#arrowWfDb)" />
                           <path d="M 70 110 C 200 -30, 500 -30, 660 110" fill="none" stroke="#64748b" strokeWidth="2" markerEnd="url(#arrowWfDb)" />
                           
-                          {/* B1 输出广播 */}
+                          {/* B1 Output Broadcast */}
                           <path d="M 250 140 L 330 140" fill="none" stroke="#64748b" strokeWidth="2.5" markerEnd="url(#arrowWfDb)" />
                           <path d="M 230 170 C 300 260, 440 260, 510 170" fill="none" stroke="#64748b" strokeWidth="2.5" markerEnd="url(#arrowWfDb)" />
                           <path d="M 220 170 C 300 310, 600 310, 670 170" fill="none" stroke="#64748b" strokeWidth="2" markerEnd="url(#arrowWfDb)" />
 
-                          {/* A2 输出广播 */}
+                          {/* A2 Output Broadcast */}
                           <path d="M 400 140 L 480 140" fill="none" stroke="#64748b" strokeWidth="2.5" markerEnd="url(#arrowWfDb)" />
                           <path d="M 380 110 C 450 20, 590 20, 660 110" fill="none" stroke="#64748b" strokeWidth="2.5" markerEnd="url(#arrowWfDb)" />
 
-                          {/* B2 输出 */}
+                          {/* B2 Output */}
                           <path d="M 550 140 L 630 140" fill="none" stroke="#64748b" strokeWidth="2.5" markerEnd="url(#arrowWfDb)" />
                         </svg>
 
-                        {/* Agent 步骤节点 */}
-                        <div className="absolute flex flex-col items-center w-20" style={{ left: '30px', top: '110px' }}>
+                        {/* Agent Step Nodes */}
+                        <div className="absolute flex flex-col items-center w-24" style={{ left: '20px', top: '110px' }}>
                           <div className="w-14 h-14 bg-blue-600 rounded-2xl flex items-center justify-center text-white shadow-lg z-10"><Bot size={28}/></div>
-                          <span className="mt-1 text-sm font-bold text-slate-700">A1 步骤</span>
+                          <span className="mt-1 text-sm font-bold text-slate-700">Step A1</span>
                         </div>
-                        <div className="absolute flex flex-col items-center w-20" style={{ left: '180px', top: '110px' }}>
+                        <div className="absolute flex flex-col items-center w-24" style={{ left: '170px', top: '110px' }}>
                           <div className="w-14 h-14 bg-red-500 rounded-full flex items-center justify-center text-white shadow-lg z-10"><Bot size={28}/></div>
-                          <span className="mt-1 text-sm font-bold text-slate-700">B1 步骤</span>
+                          <span className="mt-1 text-sm font-bold text-slate-700">Step B1</span>
                         </div>
-                        <div className="absolute flex flex-col items-center w-20" style={{ left: '330px', top: '110px' }}>
+                        <div className="absolute flex flex-col items-center w-24" style={{ left: '320px', top: '110px' }}>
                           <div className="w-14 h-14 bg-blue-600 rounded-2xl flex items-center justify-center text-white shadow-lg z-10"><Bot size={28}/></div>
-                          <span className="mt-1 text-sm font-bold text-slate-700">A2 步骤</span>
+                          <span className="mt-1 text-sm font-bold text-slate-700">Step A2</span>
                         </div>
-                        <div className="absolute flex flex-col items-center w-20" style={{ left: '480px', top: '110px' }}>
+                        <div className="absolute flex flex-col items-center w-24" style={{ left: '470px', top: '110px' }}>
                           <div className="w-14 h-14 bg-red-500 rounded-full flex items-center justify-center text-white shadow-lg z-10"><Bot size={28}/></div>
-                          <span className="mt-1 text-sm font-bold text-slate-700">B2 步骤</span>
+                          <span className="mt-1 text-sm font-bold text-slate-700">Step B2</span>
                         </div>
-                        <div className="absolute flex flex-col items-center w-20" style={{ left: '630px', top: '110px' }}>
+                        <div className="absolute flex flex-col items-center w-24" style={{ left: '620px', top: '110px' }}>
                           <div className="w-14 h-14 bg-slate-700 rounded-lg flex items-center justify-center text-white shadow-lg z-10"><Bot size={28}/></div>
-                          <span className="mt-1 text-sm font-bold text-slate-700">J 裁判</span>
+                          <span className="mt-1 text-sm font-bold text-slate-700">Judge J</span>
                         </div>
                       </div>
                     </div>
 
 
-                    {/* === 视角 2：Language Flow 语言流超图 === */}
+                    {/* === Perspective 2: Language Flow Hypergraph === */}
                     <div className="mt-8 mb-4 w-full overflow-x-auto bg-emerald-50/50 rounded-xl border border-emerald-300 shadow-inner pt-4 pb-2">
                       <div className="text-center text-emerald-800 font-bold text-sm mb-2 flex justify-center items-center gap-2">
                         <Layers className="w-4 h-4" /> 
-                        视角二：Language Flow 对偶语义流超图
+                        Perspective 2: Dual Language Flow Hypergraph
                       </div>
                       <p className="text-center text-xs text-emerald-600 mb-4 px-4">
-                        节点为语义状态（Semantic State）。<b>超边（连线枢纽 <span className="bg-indigo-500 text-white px-1 rounded inline-block">h</span>）为 Agent 算子。</b><br/>
-                        完美展现“多路输入 → 算子枢纽 → 单路输出”的汇聚演化过程（包括橙色的跨层 Memory 链路）。
+                        Nodes are Semantic States. <b>Hyperedges (connector hubs <span className="bg-indigo-500 text-white px-1 rounded inline-block">h</span>) are Agent Operators.</b><br/>
+                        Perfectly visualizes the aggregation evolution: "Multi-path Input → Operator Hub → Single-path Output" (including orange cross-layer Memory links).
                       </p>
 
                       <div className="relative min-w-[800px] h-[360px] mx-auto">
@@ -634,104 +634,104 @@ const App = () => {
                             </marker>
                           </defs>
                           
-                          {/* 汇入 Hub 的路径 (无箭头) */}
-                          <path d="M 70 160 L 120 115" fill="none" stroke="#94a3b8" strokeWidth="2.5" /> {/* l0 -> hA1 */}
-                          <path d="M 70 160 L 200 215" fill="none" stroke="#94a3b8" strokeWidth="2.5" /> {/* l0 -> hB1 */}
-                          <path d="M 225 105 L 215 200" fill="none" stroke="#94a3b8" strokeWidth="2.5" /> {/* l1 -> hB1 */}
+                          {/* Paths into Hub (No Arrows) */}
+                          <path d="M 80 160 L 120 115" fill="none" stroke="#94a3b8" strokeWidth="2.5" /> {/* l0 -> hA1 */}
+                          <path d="M 80 160 L 200 215" fill="none" stroke="#94a3b8" strokeWidth="2.5" /> {/* l0 -> hB1 */}
+                          <path d="M 235 105 L 215 200" fill="none" stroke="#94a3b8" strokeWidth="2.5" /> {/* l1 -> hB1 */}
                           
-                          <path d="M 250 80 L 340 75" fill="none" stroke="#f59e0b" strokeWidth="3" strokeDasharray="4,3" /> {/* l1 -> hA2 (Memory) */}
-                          <path d="M 325 195 L 355 90" fill="none" stroke="#94a3b8" strokeWidth="2.5" /> {/* l2 -> hA2 */}
+                          <path d="M 260 80 L 340 75" fill="none" stroke="#f59e0b" strokeWidth="3" strokeDasharray="4,3" /> {/* l1 -> hA2 (Memory) */}
+                          <path d="M 335 195 L 355 90" fill="none" stroke="#94a3b8" strokeWidth="2.5" /> {/* l2 -> hA2 */}
                           
-                          <path d="M 350 220 L 480 215" fill="none" stroke="#f59e0b" strokeWidth="3" strokeDasharray="4,3" /> {/* l2 -> hB2 (Memory) */}
-                          <path d="M 465 105 L 495 200" fill="none" stroke="#94a3b8" strokeWidth="2.5" /> {/* l3 -> hB2 */}
+                          <path d="M 360 220 L 480 215" fill="none" stroke="#f59e0b" strokeWidth="3" strokeDasharray="4,3" /> {/* l2 -> hB2 (Memory) */}
+                          <path d="M 475 105 L 495 200" fill="none" stroke="#94a3b8" strokeWidth="2.5" /> {/* l3 -> hB2 */}
                           
-                          <path d="M 250 70 C 400 10, 550 10, 640 145" fill="none" stroke="#94a3b8" strokeWidth="2" /> {/* l1 -> hJ */}
-                          <path d="M 350 230 C 450 300, 550 300, 640 165" fill="none" stroke="#94a3b8" strokeWidth="2" /> {/* l2 -> hJ */}
-                          <path d="M 490 80 L 640 145" fill="none" stroke="#94a3b8" strokeWidth="2" /> {/* l3 -> hJ */}
-                          <path d="M 630 220 L 640 165" fill="none" stroke="#94a3b8" strokeWidth="2" /> {/* l4 -> hJ */}
+                          <path d="M 260 70 C 400 10, 550 10, 640 145" fill="none" stroke="#94a3b8" strokeWidth="2" /> {/* l1 -> hJ */}
+                          <path d="M 360 230 C 450 300, 550 300, 640 165" fill="none" stroke="#94a3b8" strokeWidth="2" /> {/* l2 -> hJ */}
+                          <path d="M 500 80 L 640 145" fill="none" stroke="#94a3b8" strokeWidth="2" /> {/* l3 -> hJ */}
+                          <path d="M 640 220 L 640 165" fill="none" stroke="#94a3b8" strokeWidth="2" /> {/* l4 -> hJ */}
 
-                          {/* Hub 吐出的新节点路径 (有箭头) */}
+                          {/* Paths out of Hub (With Arrows) */}
                           <path d="M 150 115 L 190 88" fill="none" stroke="#10b981" strokeWidth="3.5" markerEnd="url(#arrowLFDb)" /> {/* hA1 -> l1 */}
-                          <path d="M 230 215 L 290 220" fill="none" stroke="#10b981" strokeWidth="3.5" markerEnd="url(#arrowLFDb)" /> {/* hB1 -> l2 */}
-                          <path d="M 370 75 L 430 80" fill="none" stroke="#10b981" strokeWidth="3.5" markerEnd="url(#arrowLFDb)" /> {/* hA2 -> l3 */}
-                          <path d="M 510 215 L 570 220" fill="none" stroke="#10b981" strokeWidth="3.5" markerEnd="url(#arrowLFDb)" /> {/* hB2 -> l4 */}
-                          <path d="M 670 155 L 720 160" fill="none" stroke="#10b981" strokeWidth="3.5" markerEnd="url(#arrowLFDb)" /> {/* hJ -> l_out */}
+                          <path d="M 230 215 L 280 220" fill="none" stroke="#10b981" strokeWidth="3.5" markerEnd="url(#arrowLFDb)" /> {/* hB1 -> l2 */}
+                          <path d="M 370 75 L 420 80" fill="none" stroke="#10b981" strokeWidth="3.5" markerEnd="url(#arrowLFDb)" /> {/* hA2 -> l3 */}
+                          <path d="M 510 215 L 560 220" fill="none" stroke="#10b981" strokeWidth="3.5" markerEnd="url(#arrowLFDb)" /> {/* hB2 -> l4 */}
+                          <path d="M 670 155 L 710 160" fill="none" stroke="#10b981" strokeWidth="3.5" markerEnd="url(#arrowLFDb)" /> {/* hJ -> l_out */}
                         </svg>
 
-                        {/* === Agent 算子 (超图的 Hub 枢纽) === */}
-                        <div className="absolute flex items-center justify-center w-8 h-8 rounded-full bg-indigo-500 text-white font-bold text-xs shadow-lg border-2 border-indigo-200 z-20 hover:scale-110 transition-transform" style={{ left: '120px', top: '100px' }} title="h_A1 超边算子">
+                        {/* === Agent Operators (Hubs of the Hypergraph) === */}
+                        <div className="absolute flex items-center justify-center w-8 h-8 rounded-full bg-indigo-500 text-white font-bold text-xs shadow-lg border-2 border-indigo-200 z-20 hover:scale-110 transition-transform" style={{ left: '120px', top: '100px' }} title="h_A1 Hyperedge Operator">
                           h_{'A1'}
                         </div>
-                        <div className="absolute flex items-center justify-center w-8 h-8 rounded-full bg-indigo-500 text-white font-bold text-xs shadow-lg border-2 border-indigo-200 z-20 hover:scale-110 transition-transform" style={{ left: '200px', top: '200px' }} title="h_B1 超边算子">
+                        <div className="absolute flex items-center justify-center w-8 h-8 rounded-full bg-indigo-500 text-white font-bold text-xs shadow-lg border-2 border-indigo-200 z-20 hover:scale-110 transition-transform" style={{ left: '200px', top: '200px' }} title="h_B1 Hyperedge Operator">
                           h_{'B1'}
                         </div>
-                        <div className="absolute flex items-center justify-center w-8 h-8 rounded-full bg-indigo-500 text-white font-bold text-xs shadow-lg border-2 border-amber-300 z-20 hover:scale-110 transition-transform ring-4 ring-amber-100" style={{ left: '340px', top: '60px' }} title="h_A2 汇聚了 l1(Memory) 和 l2">
+                        <div className="absolute flex items-center justify-center w-8 h-8 rounded-full bg-indigo-500 text-white font-bold text-xs shadow-lg border-2 border-amber-300 z-20 hover:scale-110 transition-transform ring-4 ring-amber-100" style={{ left: '340px', top: '60px' }} title="h_A2 Aggregates l1(Memory) and l2">
                           h_{'A2'}
                         </div>
-                        <div className="absolute flex items-center justify-center w-8 h-8 rounded-full bg-indigo-500 text-white font-bold text-xs shadow-lg border-2 border-amber-300 z-20 hover:scale-110 transition-transform ring-4 ring-amber-100" style={{ left: '480px', top: '200px' }} title="h_B2 汇聚了 l2(Memory) 和 l3">
+                        <div className="absolute flex items-center justify-center w-8 h-8 rounded-full bg-indigo-500 text-white font-bold text-xs shadow-lg border-2 border-amber-300 z-20 hover:scale-110 transition-transform ring-4 ring-amber-100" style={{ left: '480px', top: '200px' }} title="h_B2 Aggregates l2(Memory) and l3">
                           h_{'B2'}
                         </div>
-                        <div className="absolute flex items-center justify-center w-8 h-8 rounded-full bg-slate-600 text-white font-bold text-xs shadow-lg border-2 border-slate-300 z-20 hover:scale-110 transition-transform" style={{ left: '640px', top: '140px' }} title="h_J 汇聚全局语义">
+                        <div className="absolute flex items-center justify-center w-8 h-8 rounded-full bg-slate-600 text-white font-bold text-xs shadow-lg border-2 border-slate-300 z-20 hover:scale-110 transition-transform" style={{ left: '640px', top: '140px' }} title="h_J Aggregates Global Semantics">
                           h_{'J'}
                         </div>
 
-                        {/* === 语义状态节点 (Semantic States) === */}
-                        <div className="absolute flex flex-col items-center w-20" style={{ left: '20px', top: '135px' }}>
+                        {/* === Semantic State Nodes === */}
+                        <div className="absolute flex flex-col items-center w-28" style={{ left: '10px', top: '135px' }}>
                           <div className="w-12 h-14 bg-white border-2 border-emerald-400 flex items-center justify-center rounded shadow-sm z-10 relative">
                             <FileText className="text-emerald-500" size={20}/>
                           </div>
                           <span className="mt-1 text-[13px] font-bold text-emerald-800 bg-emerald-100 px-1.5 rounded">l_0</span>
-                          <span className="text-[10px] text-emerald-600 mt-0.5">辩题</span>
+                          <span className="text-[10px] text-emerald-600 mt-0.5 whitespace-nowrap">Topic</span>
                         </div>
 
-                        <div className="absolute flex flex-col items-center w-20" style={{ left: '200px', top: '55px' }}>
+                        <div className="absolute flex flex-col items-center w-28" style={{ left: '180px', top: '55px' }}>
                           <div className="w-12 h-14 bg-blue-50 border-2 border-blue-400 flex items-center justify-center rounded shadow-sm z-10 relative">
                             <FileText className="text-blue-500" size={20}/>
                           </div>
                           <span className="mt-1 text-[13px] font-bold text-blue-800 bg-blue-100 px-1.5 rounded">l_1</span>
-                          <span className="text-[10px] text-blue-600 mt-0.5">A一辩语义</span>
+                          <span className="text-[10px] text-blue-600 mt-0.5 whitespace-nowrap">A's 1st Arg</span>
                         </div>
 
-                        <div className="absolute flex flex-col items-center w-20" style={{ left: '300px', top: '195px' }}>
+                        <div className="absolute flex flex-col items-center w-28" style={{ left: '280px', top: '195px' }}>
                           <div className="w-12 h-14 bg-red-50 border-2 border-red-400 flex items-center justify-center rounded shadow-sm z-10 relative">
                             <FileText className="text-red-500" size={20}/>
                           </div>
                           <span className="mt-1 text-[13px] font-bold text-red-800 bg-red-100 px-1.5 rounded">l_2</span>
-                          <span className="text-[10px] text-red-600 mt-0.5">B一辩语义</span>
+                          <span className="text-[10px] text-red-600 mt-0.5 whitespace-nowrap">B's 1st Arg</span>
                         </div>
 
-                        <div className="absolute flex flex-col items-center w-20" style={{ left: '440px', top: '55px' }}>
+                        <div className="absolute flex flex-col items-center w-28" style={{ left: '420px', top: '55px' }}>
                           <div className="w-14 h-16 bg-blue-100 border-2 border-blue-500 flex items-center justify-center rounded-lg shadow-md z-10 relative">
                             <Layers className="text-blue-600" size={24}/>
                           </div>
                           <span className="mt-1 text-[13px] font-bold text-blue-800 bg-blue-100 px-1.5 rounded">l_3</span>
-                          <span className="text-[10px] text-blue-600 mt-0.5">A二辩语义</span>
+                          <span className="text-[10px] text-blue-600 mt-0.5 whitespace-nowrap">A's 2nd Arg</span>
                         </div>
 
-                        <div className="absolute flex flex-col items-center w-20" style={{ left: '580px', top: '195px' }}>
+                        <div className="absolute flex flex-col items-center w-28" style={{ left: '560px', top: '195px' }}>
                           <div className="w-14 h-16 bg-red-100 border-2 border-red-500 flex items-center justify-center rounded-lg shadow-md z-10 relative">
                             <Layers className="text-red-600" size={24}/>
                           </div>
                           <span className="mt-1 text-[13px] font-bold text-red-800 bg-red-100 px-1.5 rounded">l_4</span>
-                          <span className="text-[10px] text-red-600 mt-0.5">B二辩语义</span>
+                          <span className="text-[10px] text-red-600 mt-0.5 whitespace-nowrap">B's 2nd Arg</span>
                         </div>
 
-                        <div className="absolute flex flex-col items-center w-20" style={{ left: '730px', top: '135px' }}>
+                        <div className="absolute flex flex-col items-center w-28" style={{ left: '710px', top: '135px' }}>
                           <div className="w-14 h-16 bg-slate-700 border-2 border-slate-900 flex items-center justify-center rounded-lg shadow-md z-10 relative text-white">
                             <FileOutput size={24} />
                           </div>
                           <span className="mt-1 text-[13px] font-bold text-slate-800 bg-slate-200 px-1.5 rounded">l_out</span>
-                          <span className="text-[10px] text-slate-600 mt-0.5">最终裁决</span>
+                          <span className="text-[10px] text-slate-600 mt-0.5 whitespace-nowrap">Verdict</span>
                         </div>
                       </div>
                     </div>
 
                     <div className="mt-5 p-4 bg-emerald-100/60 rounded-lg border border-emerald-300 text-sm text-emerald-900 leading-relaxed shadow-sm">
-                      <span className="font-bold text-emerald-800 text-base block mb-2">✨ 理论升华与视觉解析：</span> 
+                      <span className="font-bold text-emerald-800 text-base block mb-2">✨ Theoretical Elevation & Visual Breakdown:</span> 
                       <ul className="list-disc pl-5 space-y-1">
-                        <li>在 Workflow（上图）中，超边体现为某个 Agent 输出向后续步骤的“多路广播”（1 对 N）。</li>
-                        <li>而在 Language Flow（下图）中，<b>Agent 算子自身就变成了超图的“中转枢纽（Hub）”</b>，例如紫色的 <span className="bg-indigo-500 text-white px-1.5 py-0.5 rounded text-xs font-mono">h_A2</span>。</li>
-                        <li><b>Memory 机制的彻底消解：</b> 观察 <MathNode>h_{'{A2}'}</MathNode> 枢纽，它的左侧有两条线汇入——一条灰线来自 <MathNode>l_2</MathNode>（对手的反驳），一条<b>橙色虚线</b>来自很久之前的 <MathNode>l_1</MathNode>（自己的首轮发言，即 Memory）。在此对偶框架下，“记忆”被极其自然地消解为超图结构中跨轮次复用输入端的一条超边关系，完美实现了时间维度上的语义穿透！</li>
+                        <li>In the Workflow (top image), hyperedges manifest as a "multi-path broadcast" (1-to-N) from a certain Agent's output to subsequent steps.</li>
+                        <li>However, in the Language Flow (bottom image), <b>the Agent operators themselves become the "Transit Hubs" of the hypergraph</b>, such as the purple <span className="bg-indigo-500 text-white px-1.5 py-0.5 rounded text-xs font-mono">h_A2</span>.</li>
+                        <li><b>Complete Elimination of the Memory Mechanism:</b> Observe the <MathNode>h_{'{A2}'}</MathNode> hub. It has two lines feeding into its left side—a gray line from <MathNode>l_2</MathNode> (the opponent's rebuttal), and an <b>orange dashed line</b> from <MathNode>l_1</MathNode> generated much earlier (its own first-round argument, i.e., Memory). Under this dual framework, "memory" is extremely naturally eliminated into a hyperedge relationship that reuses input ports across rounds within the hypergraph structure, perfectly achieving semantic penetration across the time dimension!</li>
                       </ul>
                     </div>
                   </div>
